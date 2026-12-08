@@ -41,7 +41,8 @@ public class SecurityConfig {
                         "/webjars/**",
                         "/v3/api-docs.yaml",
                         "/public/**",
-                        "/o/**"
+                        "/o/**",
+                        "/kafka/**"
                     ).permitAll()
                     .anyExchange().authenticated()
             )

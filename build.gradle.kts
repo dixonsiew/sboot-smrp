@@ -24,6 +24,8 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-r2dbc")
 	implementation("org.springframework.boot:spring-boot-starter-data-mongodb-reactive")
 	implementation("org.springframework.boot:spring-boot-starter-security")
+	implementation("org.springframework.kafka:spring-kafka")
+	implementation("org.springframework.boot:spring-boot-starter-kafka")
 	implementation("io.r2dbc:r2dbc-pool")
 	implementation("org.mindrot:jbcrypt:0.4")
 	implementation("org.apache.poi:poi-ooxml:5.5.1")
