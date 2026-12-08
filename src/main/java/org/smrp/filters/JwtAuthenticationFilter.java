@@ -44,10 +44,11 @@ public class JwtAuthenticationFilter implements WebFilter {
 
         String tokenStr = token.trim();
         final String username;
+        // final String sub;
 
         try {
             Claims claims = tokenService.decodeToken(tokenStr);
-            String sub = claims.getSubject();
+            // sub = claims.getSubject();
             username = (String) claims.get("username");
         } catch (Exception e) {
             System.err.println("JWT authentication failed: " + e.getMessage());
@@ -61,10 +62,11 @@ public class JwtAuthenticationFilter implements WebFilter {
         return userDetailsService.findByUsername(username)
             .flatMap(userDetails -> {
                 Authentication auth = new UsernamePasswordAuthenticationToken(
-                        userDetails, null, userDetails.getAuthorities());
+                    userDetails, null, userDetails.getAuthorities()
+                );
                 return chain.filter(exchange)
-                        .contextWrite(ReactiveSecurityContextHolder.withAuthentication(auth))
-                        .thenReturn(true);
+                    .contextWrite(ReactiveSecurityContextHolder.withAuthentication(auth))
+                    .thenReturn(true);
             })
             .switchIfEmpty(Mono.defer(() -> chain.filter(exchange).thenReturn(false)))
             .then();

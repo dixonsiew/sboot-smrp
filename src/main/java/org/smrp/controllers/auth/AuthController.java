@@ -35,13 +35,13 @@ public class AuthController {
         ResponseCookie tokenCookie = createCookie("token", "", "/", 0);
         ResponseCookie refreshTokenCookie = createCookie("refreshToken", "", "/smrp/o/refresh-token", 0);
         return Mono.just(ResponseEntity.ok()
-            .header(HttpHeaders.SET_COOKIE, tokenCookie.toString(),refreshTokenCookie.toString())
+            .header(HttpHeaders.SET_COOKIE, tokenCookie.toString(), refreshTokenCookie.toString())
             .body(Map.of("message", "Logged out successfully")));
     }
 
     @PostMapping("/token")
     public Mono<ResponseEntity<Map<String, String>>> login(@Valid @RequestBody LoginDto data) {
-        ResponseStatusException ex = new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
+        ResponseStatusException ex = new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid Credentials");
         return userRepository.findByUsername(data.username())
             .switchIfEmpty(Mono.error(ex))
             .flatMap(user -> {
@@ -84,20 +84,21 @@ public class AuthController {
             return Mono.error(ex);
         }
 
-        return tokenService.createAccessTokenFromRefreshToken(refreshToken).map(md -> {
-            String token = (String) md.get("token");
-            String rtoken = (String) md.get("refreshToken");
-            
-            Map<String, String> mx = new LinkedHashMap<>();
-            mx.put("type", "bearer");
-            mx.put("token", token);
-            mx.put("refresh_token", rtoken);
-            
-            ResponseCookie cookie = createCookie("token", token, "/", 30 * 24 * 60 * 60);
-            ResponseCookie refreshCookie = createCookie("refreshToken", rtoken, "/smrp/o/refresh-token", 3650 * 24 * 60 * 60);
-            return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, cookie.toString(), refreshCookie.toString())
-                .body(mx);
+        return tokenService.createAccessTokenFromRefreshToken(refreshToken)
+            .flatMap(md -> {
+                String token = (String) md.get("token");
+                String rtoken = (String) md.get("refreshToken");
+                
+                Map<String, String> mx = new LinkedHashMap<>();
+                mx.put("type", "bearer");
+                mx.put("token", token);
+                mx.put("refresh_token", rtoken);
+                
+                ResponseCookie cookie = createCookie("token", token, "/", 30 * 24 * 60 * 60);
+                ResponseCookie refreshCookie = createCookie("refreshToken", rtoken, "/smrp/o/refresh-token", 3650 * 24 * 60 * 60);
+                return Mono.just(ResponseEntity.ok()
+                    .header(HttpHeaders.SET_COOKIE, cookie.toString(), refreshCookie.toString())
+                    .body(mx));
         });
     }
 

@@ -1,6 +1,7 @@
 package org.smrp.controllers.setup;
 
-import java.util.HashMap;
+import java.util.Map;
+
 import org.smrp.Constants;
 import org.smrp.dtos.*;
 import org.smrp.models.*;
@@ -8,6 +9,7 @@ import org.smrp.repository.CommonSetupRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.server.reactive.ServerHttpResponse;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -102,21 +104,19 @@ public class CityController {
     }
 
     @PostMapping("/city")
-    public Mono<ResponseEntity<HashMap<String, Object>>> create(
-        @Valid @RequestBody CommonSetupDto data
+    public Mono<ResponseEntity<?>> create(
+        @Valid @RequestBody CommonSetupDto data,
+        @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
-        Long userId = 1L;
+        Long userId = userDetails.getId();
         CommonSetup o = new CommonSetup();
         o.setCode(data.code());
         o.setDesc(data.desc());
         o.setRef(data.ref());
         o.setCreatedBy(userId);
+        ResponseEntity<?> response = ResponseEntity.ok(Map.of("success", 1));
         return commonSetupRepository.save(o, table)
-            .map(x -> {
-                HashMap<String, Object> mx = new HashMap<>();
-                mx.put("success", 1);
-                return ResponseEntity.ok(mx);
-            });
+            .thenReturn(response);
     }
 
     @GetMapping("/city/{id}")
@@ -126,11 +126,12 @@ public class CityController {
     }
 
     @PutMapping("/city/{id}")
-    public Mono<ResponseEntity<HashMap<String, Object>>> update(
+    public Mono<ResponseEntity<?>> update(
         @PathVariable Long id,
-        @Valid @RequestBody CommonSetupDto data
+        @Valid @RequestBody CommonSetupDto data,
+        @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
-        Long userId = 1L;
+        Long userId = userDetails.getId();
         return commonSetupRepository.findById(id, table)
             .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "Record not found")))
             .flatMap(item -> {
@@ -138,23 +139,20 @@ public class CityController {
                 item.setDesc(data.desc());
                 item.setRef(data.ref());
                 item.setModifiedBy(userId);
-                return commonSetupRepository.update(item, table);
-            })
-            .map(x -> {
-                HashMap<String, Object> mx = new HashMap<>();
-                mx.put("success", 1);
-                return ResponseEntity.ok(mx);
+                ResponseEntity<?> response = ResponseEntity.ok(Map.of("success", 1));
+                return commonSetupRepository.update(item, table)
+                    .thenReturn(response);
             });
     }
 
     @DeleteMapping("/city/{id}")
-    public Mono<ResponseEntity<HashMap<String, Object>>> delete(@PathVariable Long id) {
-        Long userId = 1L;
-        return commonSetupRepository.deleteById(id, userId,table)
-            .map(x -> {
-                HashMap<String, Object> mx = new HashMap<>();
-                mx.put("success", 1);
-                return ResponseEntity.ok(mx);
-            });
+    public Mono<ResponseEntity<?>> delete(
+        @PathVariable Long id,
+        @AuthenticationPrincipal CustomUserDetails userDetails
+    ) {
+        Long userId = userDetails.getId();
+        ResponseEntity<?> response = ResponseEntity.ok(Map.of("success", 1));
+        return commonSetupRepository.deleteById(id, userId, table)
+            .thenReturn(response);
     }
 }
