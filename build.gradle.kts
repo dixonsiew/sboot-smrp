@@ -30,6 +30,8 @@ dependencies {
 	implementation("org.mindrot:jbcrypt:0.4")
 	implementation("org.apache.poi:poi-ooxml:5.5.1")
 	implementation("com.github.luben:zstd-jni:1.6.0-1")
+	implementation("jakarta.xml.bind:jakarta.xml.bind-api:4.0.5")
+	implementation("org.glassfish.jaxb:jaxb-runtime:4.0.9")
 	compileOnly("io.jsonwebtoken:jjwt-api:0.13.0")
 	runtimeOnly("org.postgresql:r2dbc-postgresql")
 	runtimeOnly("io.jsonwebtoken:jjwt-impl:0.13.0")

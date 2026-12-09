@@ -4,8 +4,10 @@ import org.smrp.controllers.kafka.models.Quote;
 import org.smrp.services.QuoteService;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
 import reactor.core.publisher.Flux;
 
 

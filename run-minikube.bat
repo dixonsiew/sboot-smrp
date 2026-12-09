@@ -1,0 +1,1 @@
+kubectl port-forward service/smrp-sb 8400:80 --address='0.0.0.0'

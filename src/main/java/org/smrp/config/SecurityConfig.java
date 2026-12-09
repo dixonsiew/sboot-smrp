@@ -42,6 +42,7 @@ public class SecurityConfig {
                         "/v3/api-docs.yaml",
                         "/public/**",
                         "/o/**",
+                        "/soap/**",
                         "/kafka/**"
                     ).permitAll()
                     .anyExchange().authenticated()
