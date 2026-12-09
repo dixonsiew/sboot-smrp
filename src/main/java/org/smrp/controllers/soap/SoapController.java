@@ -5,8 +5,10 @@ import java.util.List;
 import org.smrp.controllers.soap.models.Continent;
 import org.smrp.controllers.soap.models.CountryCodeAndName;
 import org.smrp.services.SoapService;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -36,5 +38,10 @@ public class SoapController {
     @GetMapping("/continents")
     public Mono<ResponseEntity<List<Continent>>> getContinents() {
         return soapService.getContinents();
+    }
+
+    @GetMapping(value = "/numberToWords/{number}", produces = MediaType.TEXT_PLAIN_VALUE)
+    public Mono<ResponseEntity<String>> numberToWords(@PathVariable String number) {
+        return soapService.getNumberToWords(number);
     }
 }
