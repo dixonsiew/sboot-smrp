@@ -2,6 +2,7 @@ package org.smrp.services;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.smrp.controllers.kafka.models.Quote;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
