@@ -69,7 +69,7 @@ public class UserController {
     @Schema(implementation = User[].class)
     @PostMapping("/users")
     public Flux<User> searchList(
-        @Valid  @RequestBody KeywordDto data,
+        @Valid @RequestBody KeywordDto data,
         @RequestParam(name = "_page", defaultValue = "1") Integer page,
         @RequestParam(name = "_limit", defaultValue = "10") Integer limit,
         @RequestParam(name = "sort", required = false) String sorts,

@@ -6,9 +6,9 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.support.WebExchangeBindException;
 import org.springframework.web.server.ResponseStatusException;
 
 
@@ -33,13 +33,14 @@ public class GlobalExceptionHandler {
             .body(error);
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
+    @ExceptionHandler(WebExchangeBindException.class)
+    public ResponseEntity<ErrorResponse> handleValidation(WebExchangeBindException ex) {
         List<String> lm = new ArrayList<>();
         ex.getBindingResult().getAllErrors().forEach(error -> {
             // String field = ((FieldError) error).getField();
             String message = error.getDefaultMessage();
             lm.add(message);
+            System.out.println("Validation error: " + message);
         });
         ErrorResponse error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), String.join(" and ", lm));
         return ResponseEntity
