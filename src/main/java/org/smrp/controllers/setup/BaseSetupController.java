@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.web.server.ResponseStatusException;
 
+import jakarta.validation.Valid;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -63,7 +64,7 @@ public abstract class BaseSetupController {
     }
 
     public Flux<CommonSetup> searchList(
-        KeywordDto data,
+        @Valid KeywordDto data,
         Integer page,
         Integer limit,
         String sorts,
@@ -94,7 +95,7 @@ public abstract class BaseSetupController {
     }
 
     public Mono<ResponseEntity<?>> create(
-        CommonSetupDto data,
+        @Valid CommonSetupDto data,
         CustomUserDetails userDetails
     ) {
         Long userId = userDetails.getId();
@@ -115,7 +116,7 @@ public abstract class BaseSetupController {
 
     public Mono<ResponseEntity<?>> update(
         Long id,
-        CommonSetupDto data,
+        @Valid CommonSetupDto data,
         CustomUserDetails userDetails
     ) {
         Long userId = userDetails.getId();
